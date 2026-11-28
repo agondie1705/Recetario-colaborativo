@@ -1,3 +1,9 @@
+
+<?php
+// Ruta base del proyecto para utilizarla desde cualquier página.
+$ruta_base = '/DAW/ProyectoFinal/Recetario-colaborativo';
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,50 +12,52 @@
     <title>Recetario Colaborativo</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Ruta centralizada para cargar correctamente los estilos desde cualquier página. -->
+    <link rel="stylesheet" href="<?= $ruta_base ?>/css/styles.css">
 </head>
 <body>
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
 
-        <a class="navbar-brand" href="index.php">
-            Recetario Colaborativo
-        </a>
+        <div class="container">
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav">
+            <!-- El logotipo utiliza la ruta base para volver siempre a la página principal. -->
+            <a class="navbar-brand" href="<?= $ruta_base ?>/index.php">
+                Recetario Colaborativo
+            </a>
 
-            <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
 
-        </button>
+                <span class="navbar-toggler-icon"></span>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
+            </button>
 
-            <ul class="navbar-nav ms-auto">
+            <div class="collapse navbar-collapse" id="navbarNav">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="./index.php">
-                        Inicio
-                    </a>
-                </li>
+                <ul class="navbar-nav ms-auto">
 
-                <li class="nav-item">
-                    <a class="nav-link" href="./pages/recetas.php">
-                        Recetas
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= $ruta_base ?>/index.php">Inicio</a>
+                    </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="./pages/crear_receta.php">
-                        Crear receta
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= $ruta_base ?>/pages/receta.php">Recetas</a>
+                    </li>
 
-            </ul>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= $ruta_base ?>/pages/crear_receta.php">Crear receta</a>
+                    </li>
+
+                    <!-- Se unifican las rutas del menú para garantizar la navegación desde cualquier página. -->
+
+                </ul>
+
+            </div>
 
         </div>
 
-    </div>
-</nav>
+    </nav>

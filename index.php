@@ -1,6 +1,35 @@
+
+<!--Pendiente de incorporar la barra de búsqueda definida en los wireframes de la página de inicio, 
+para mantener la correspondencia entre el diseño documentado y la interfaz implementada.-->
+
 <?php
+
 define('ACCESO_PERMITIDO', true);
 require_once './includes/conexion.php';
+
+try {
+
+    // Recuperar las tres recetas destacadas desde la base de datos
+    $sql = "SELECT
+                id_receta,
+                nombre,
+                imagen
+            FROM receta
+            ORDER BY id_receta ASC
+            LIMIT 3";
+
+    $consulta = $pdo->query($sql);
+    $recetas = $consulta->fetchAll();
+
+} catch (PDOException $e) {
+
+    error_log('Error al recuperar las recetas destacadas: ' . $e->getMessage());
+
+    $recetas = [];
+    $error = 'No se pudieron cargar las recetas destacadas.';
+
+}
+
 ?>
 
 <?php include './includes/header.php'; ?>
@@ -9,95 +38,74 @@ require_once './includes/conexion.php';
 
     <h1>Recetario Colaborativo</h1>
 
-    <p class="lead">
-        Descubre, crea y comparte recetas de cocina.
-    </p>
+    <p class="lead">Descubre, crea y comparte recetas de cocina.</p>
 
-    <a href="./pages/recetas.php" class="btn btn-primary">
-        Ver recetas
-    </a>
+    <a href="./pages/receta.php" class="btn btn-primary">Ver receta</a>
 
-    <a href="./pages/crear_receta.php" class="btn btn-outline-primary">
-        Crear receta
-    </a>
+    <a href="./pages/crear_receta.php" class="btn btn-outline-primary">Crear receta</a>
 
 </section>
 
 <section class="container mt-5">
 
-    <h2 class="text-center mb-4">
-        Recetas destacadas
-    </h2>
+    <h2 class="text-center mb-4">Recetas destacadas</h2>
 
-    <div class="row g-4">
+    <?php if (!empty($error)): ?>
 
-    <div class="col-md-4">
-        <div class="card h-100">
+        <div class="alert alert-danger">
+            <?= htmlspecialchars($error) ?>
+        </div>
 
-            <img src="https://placehold.co/600x400"
-                 class="card-img-top"
-                 alt="Ensalada mediterránea">
+    <?php elseif (empty($recetas)): ?>
 
-            <div class="card-body">
+        <div class="alert alert-info">
+            Todavía no hay recetas disponibles.
+        </div>
 
-                <h5 class="card-title">
-                    Ensalada mediterránea
-                </h5>
+    <?php else: ?>
 
-                <a href="./pages/detalle_receta.php" class="btn btn-primary">
-                    Ver detalle
-                </a>
+        <div class="row g-4">
 
-            </div>
+            <?php foreach ($recetas as $receta): ?>
+
+                <div class="col-md-4">
+
+                    <div class="card h-100">
+
+                        <?php if (!empty($receta['imagen'])): ?>
+
+                            <img
+                                src="<?= htmlspecialchars($receta['imagen']) ?>"
+                                class="card-img-top"
+                                alt="<?= htmlspecialchars($receta['nombre']) ?>"
+                            >
+
+                        <?php endif; ?>
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                <?= htmlspecialchars($receta['nombre']) ?>
+                            </h5>
+
+                            <a
+                                href="./pages/detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>"
+                                class="btn btn-primary"
+                            >
+                                Ver detalle
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
 
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card h-100">
-
-            <img src="https://placehold.co/600x400"
-                 class="card-img-top"
-                 alt="Pasta con verduras">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Pasta con verduras
-                </h5>
-
-                <a href="#" class="btn btn-primary">
-                    Ver detalle
-                </a>
-
-            </div>
-
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100">
-
-            <img src="https://placehold.co/600x400"
-                 class="card-img-top"
-                 alt="Tarta de manzana">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Tarta de manzana
-                </h5>
-
-                <a href="#" class="btn btn-primary">
-                    Ver detalle
-                </a>
-
-            </div>
-
-        </div>
-    </div>
-
-</div>
+    <?php endif; ?>
 
 </section>
 
