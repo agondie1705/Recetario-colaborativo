@@ -36,6 +36,24 @@
 
     <h1 class="text-center mb-4">Nuestras recetas</h1>
 
+    <?php if (isset($_GET['mensaje'])): ?>
+
+        <?php if ($_GET['mensaje'] === 'creada'): ?>
+
+            <div class="alert alert-success">
+                La receta se ha creado correctamente.
+            </div>
+
+        <?php elseif ($_GET['mensaje'] === 'eliminada'): ?>
+
+            <div class="alert alert-success">
+                La receta se ha eliminado correctamente.
+            </div>
+
+        <?php endif; ?>
+
+    <?php endif; ?>
+
     <?php if (!empty($error)): ?>
 
         <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
@@ -65,6 +83,8 @@
                             <p class="card-text">Categoría: <?= htmlspecialchars($receta['categoria']) ?></p>
 
                             <a href="detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver receta</a>
+                            <a href="editar_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-warning">Editar</a>
+                            <a href="eliminar_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-danger">Eliminar</a>
                         
                         </div>
                     </div>

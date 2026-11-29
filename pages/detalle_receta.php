@@ -67,30 +67,20 @@
 <main class="container mt-5">
 
     <!-- Botón para volver al listado -->
-    <a href="receta.php" class="btn btn-outline-secondary mb-4">
-        Volver a las recetas
-    </a>
+    <a href="receta.php" class="btn btn-outline-secondary mb-4">Volver a las recetas</a>
 
     <article>
 
         <!-- Nombre de la receta -->
-        <h1 class="mb-3">
-            <?= htmlspecialchars($receta['nombre']) ?>
-        </h1>
+        <h1 class="mb-3"><?= htmlspecialchars($receta['nombre']) ?></h1>
 
         <!-- Categoría -->
-        <p class="text-muted">
-            Categoría: <?= htmlspecialchars($receta['categoria']) ?>
-        </p>
+        <p class="text-muted">Categoría: <?= htmlspecialchars($receta['categoria']) ?></p>
 
         <!-- Imagen -->
         <?php if (!empty($receta['imagen'])): ?>
 
-            <img
-                src="<?= htmlspecialchars($receta['imagen']) ?>"
-                alt="<?= htmlspecialchars($receta['nombre']) ?>"
-                class="img-fluid rounded mb-4"
-            >
+            <img src="<?= htmlspecialchars($receta['imagen']) ?>" alt="<?= htmlspecialchars($receta['nombre']) ?>" class="img-fluid rounded mb-4">
 
         <?php endif; ?>
 
@@ -99,9 +89,7 @@
 
             <h2>Descripción</h2>
 
-            <p>
-                <?= nl2br(htmlspecialchars($receta['descripcion'])) ?>
-            </p>
+            <p><?= nl2br(htmlspecialchars($receta['descripcion'])) ?></p>
 
         </section>
 

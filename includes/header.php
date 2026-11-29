@@ -23,14 +23,9 @@ $ruta_base = '/DAW/ProyectoFinal/Recetario-colaborativo';
         <div class="container">
 
             <!-- El logotipo utiliza la ruta base para volver siempre a la página principal. -->
-            <a class="navbar-brand" href="<?= $ruta_base ?>/index.php">
-                Recetario Colaborativo
-            </a>
+            <a class="navbar-brand" href="<?= $ruta_base ?>/index.php">Recetario Colaborativo</a>
 
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
 
                 <span class="navbar-toggler-icon"></span>
 
@@ -53,11 +48,7 @@ $ruta_base = '/DAW/ProyectoFinal/Recetario-colaborativo';
                     </li>
 
                     <!-- Se unifican las rutas del menú para garantizar la navegación desde cualquier página. -->
-
                 </ul>
-
             </div>
-
         </div>
-
     </nav>

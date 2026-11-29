@@ -52,15 +52,11 @@ try {
 
     <?php if (!empty($error)): ?>
 
-        <div class="alert alert-danger">
-            <?= htmlspecialchars($error) ?>
-        </div>
+        <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
 
     <?php elseif (empty($recetas)): ?>
 
-        <div class="alert alert-info">
-            Todavía no hay recetas disponibles.
-        </div>
+        <div class="alert alert-info">Todavía no hay recetas disponibles.</div>
 
     <?php else: ?>
 
@@ -74,26 +70,15 @@ try {
 
                         <?php if (!empty($receta['imagen'])): ?>
 
-                            <img
-                                src="<?= htmlspecialchars($receta['imagen']) ?>"
-                                class="card-img-top"
-                                alt="<?= htmlspecialchars($receta['nombre']) ?>"
-                            >
+                            <img src="<?= htmlspecialchars($receta['imagen']) ?>" class="card-img-top" alt="<?= htmlspecialchars($receta['nombre']) ?>">
 
                         <?php endif; ?>
 
                         <div class="card-body">
 
-                            <h5 class="card-title">
-                                <?= htmlspecialchars($receta['nombre']) ?>
-                            </h5>
+                            <h5 class="card-title"><?= htmlspecialchars($receta['nombre']) ?></h5>
 
-                            <a
-                                href="./pages/detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>"
-                                class="btn btn-primary"
-                            >
-                                Ver detalle
-                            </a>
+                            <a href="./pages/detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver detalle</a>
 
                         </div>
 
