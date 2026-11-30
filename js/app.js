@@ -22,6 +22,10 @@ document.addEventListener("DOMContentLoaded", function () {
     //Contador de caracteres.
     configurarContadores();
 
+    // Sonidos.
+    configurarSonidos();
+
+
 });
 
 
@@ -124,6 +128,69 @@ function configurarContadores() {
 
         // Mostrar el contador desde el principio.
         actualizarContador();
+
+    });
+
+}
+
+// Configurar sonidos de los botones.
+function configurarSonidos() {
+
+    // Crear el objeto de audio con la ruta del sonido.
+    const sonidoClick = new Audio(
+        "./audio/audio_pagina.mp3"
+    );
+
+    // Escuchar los clics realizados en cualquier parte del documento.
+    document.addEventListener("click", function (evento) {
+
+        // Identificar si el elemento pulsado es un botón o un enlace con clase btn.
+        const boton = evento.target.closest("button, .btn");
+
+        // Si no es un botón o el evento ya ha sido cancelado, no hacer nada.
+        if (!boton || evento.defaultPrevented) {
+            return;
+        }
+
+        // Comprobar si el elemento pulsado es un enlace que cambia de página.
+        if (boton.tagName === "A" && boton.href) {
+
+            // Evitar que el navegador cambie de página inmediatamente.
+            evento.preventDefault();
+
+            // Reiniciar el sonido para que empiece desde el principio.
+            sonidoClick.currentTime = 0;
+
+            // Reproducir el sonido.
+            sonidoClick.play().catch(function () {
+
+                // Si no se puede reproducir el sonido, navegar igualmente.
+                window.location.href = boton.href;
+
+            });
+
+            // Esperar 400 milisegundos antes de cambiar de página.
+            setTimeout(function () {
+
+                // Redirigir al usuario a la dirección del enlace.
+                window.location.href = boton.href;
+
+            }, 400);
+
+        } else {
+
+            // Si es un botón normal, reiniciar el sonido.
+            sonidoClick.currentTime = 0;
+
+            // Reproducir el sonido sin retrasar la acción del botón.
+            sonidoClick.play().catch(function (error) {
+
+                // Mostrar un error en la consola si falla la reproducción.
+                console.error("Error al reproducir el sonido:", error);
+
+            });
+
+        }
 
     });
 
