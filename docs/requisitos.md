@@ -7,6 +7,15 @@ El objetivo de este proyecto es desarrollar una aplicación web denominada **Sab
 La aplicación facilitará la organización de recetas a través de categorías e ingredientes, permitiendo además realizar operaciones de creación, consulta, modificación y eliminación sobre los datos almacenados.
 
 ---
+## Estado de implementación
+
+Las funcionalidades del proyecto se revisan durante el desarrollo para distinguir los requisitos implementados de aquellos que todavía están pendientes.
+
+Las funcionalidades de consulta, búsqueda, filtrado y gestión de recetas forman parte del alcance principal de Saboria.
+
+Los recursos multimedia, las imágenes optimizadas, el audio, el vídeo y las animaciones deben aparecer como implementados únicamente cuando estén incorporados y comprobados en la aplicación.
+
+La documentación se actualizará conforme avance el desarrollo.
 
 ## 2. Público objetivo
 
