@@ -1,4 +1,4 @@
-
+<link rel="stylesheet" href="../css/styles.css">
 <?php
 
     define('ACCESO_PERMITIDO', true);
@@ -63,95 +63,73 @@
     include __DIR__ . '/../includes/header.php';
 
 ?>
+<!-- agreggamos css para que la imagen de la receta se vea mas grande y centrada y que el texto de la receta se vea mas grande y centrado-->
+
 
 <main class="container mt-5">
-
     <!-- Botón para volver al listado -->
     <a href="receta.php" class="btn btn-outline-secondary mb-4">Volver a las recetas</a>
+    <article> 
+        <section class="contenedor-grid mb-4">
+            <div class="imagen-receta">
+                <?php if (!empty($receta['imagen'])): ?>
+                    <img src="<?= htmlspecialchars($receta['imagen']) ?>" alt="<?= htmlspecialchars($receta['nombre']) ?>" class="img-fluid rounded">
+                <?php else: ?>
+                    <p>No hay imagen disponible para esta receta.</p>
+                <?php endif; ?>
+            </div>
+            <div class ="informacion-receta">
+                <h1 class="mb-3"><?= htmlspecialchars($receta['nombre']) ?></h1>
+                <p class="text-muted">Categoría: <?= htmlspecialchars($receta['categoria']) ?></p>
+                <section class="mb-4">
+                    <h2>Descripción</h2>
+                    <p><?= nl2br(htmlspecialchars($receta['descripcion'])) ?></p>
+                </section>
+            </div>
+            <div class="ingredientes-receta">
+                <section class="mb-4">
+                    <h2>Ingredientes</h2>
+                    <?php if (!empty($ingredientes)): ?>
+                        <ul>
+                            <?php foreach ($ingredientes as $ingrediente): ?>
+                                <li>
+                                    <?= htmlspecialchars($ingrediente['nombre']) ?>:
+                                    <?= htmlspecialchars($ingrediente['cantidad']) ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else: ?>
+                        <p>Esta receta todavía no tiene ingredientes registrados.</p>
+                    <?php endif; ?>
+                </section>
+            </div>
+            <div class="preparacion-receta">
+                <section class="mb-4">
+                    <h2>Preparación</h2>
+                    <?php
+                        // Dividir la preparación en pasos
+                        $pasos = explode('.', $receta['preparacion']);
 
-    <article>
+                        // Limpiar y eliminar la numeración original
+                        $pasos = array_map(function ($paso) {
+                            $paso = trim($paso);
+                            return preg_replace('/^\d+\.?\s*/', '', $paso);
+                        }, $pasos);
 
-        <!-- Nombre de la receta -->
-        <h1 class="mb-3"><?= htmlspecialchars($receta['nombre']) ?></h1>
-
-        <!-- Categoría -->
-        <p class="text-muted">Categoría: <?= htmlspecialchars($receta['categoria']) ?></p>
-
-        <!-- Imagen -->
-        <?php if (!empty($receta['imagen'])): ?>
-
-            <img src="<?= htmlspecialchars($receta['imagen']) ?>" alt="<?= htmlspecialchars($receta['nombre']) ?>" class="img-fluid rounded mb-4">
-
-        <?php endif; ?>
-
-        <!-- Descripción -->
-        <section class="mb-4">
-
-            <h2>Descripción</h2>
-
-            <p><?= nl2br(htmlspecialchars($receta['descripcion'])) ?></p>
-
+                        // Eliminar pasos vacíos
+                        $pasos = array_filter($pasos);
+                    ?>
+                    <ol>
+                        <?php foreach ($pasos as $paso): ?>
+                            <li class="mb-2">
+                                <?= htmlspecialchars($paso) ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ol>
+                </section>
+            </div>
         </section>
-
-        <!-- Ingredientes -->
-        <section class="mb-4">
-
-            <h2>Ingredientes</h2>
-
-            <?php if (!empty($ingredientes)): ?>
-
-                <ul>
-
-                    <?php foreach ($ingredientes as $ingrediente): ?>
-
-                        <li>
-                            <?= htmlspecialchars($ingrediente['nombre']) ?>:
-                            <?= htmlspecialchars($ingrediente['cantidad']) ?>
-                        </li>
-
-                    <?php endforeach; ?>
-
-                </ul>
-
-            <?php else: ?>
-
-                <p>Esta receta todavía no tiene ingredientes registrados.</p>
-
-            <?php endif; ?>
-
-        </section>
-
-        <!-- Preparación -->
-        <section class="mb-4">
-
-            <h2>Preparación</h2>
-
-            <?php
-                // Dividir la preparación en pasos
-                $pasos = explode('.', $receta['preparacion']);
-
-                // Limpiar y eliminar la numeración original
-                $pasos = array_map(function ($paso) {
-                    $paso = trim($paso);
-                    return preg_replace('/^\d+\.?\s*/', '', $paso);
-                }, $pasos);
-
-                // Eliminar pasos vacíos
-                $pasos = array_filter($pasos);
-            ?>
-
-            <ol>
-                <?php foreach ($pasos as $paso): ?>
-                    <li class="mb-2">
-                        <?= htmlspecialchars($paso) ?>
-                    </li>
-                <?php endforeach; ?>
-            </ol>
-
-        </section>
-
     </article>
-
 </main>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

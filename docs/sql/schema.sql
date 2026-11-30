@@ -39,7 +39,9 @@ CREATE TABLE `categoria` (
 INSERT INTO `categoria` (`id_categoria`, `nombre_categoria`) VALUES
 (1, 'Postres'),
 (2, 'Platos principales'),
-(3, 'Entrantes');
+(3, 'Entrantes'),
+(4, 'Bebidas'),
+(5, 'Cocina vegetariana');
 
 -- --------------------------------------------------------
 

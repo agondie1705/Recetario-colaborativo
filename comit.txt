@@ -1,0 +1,3 @@
+En recetas.php debajo de "ver detalles"
+                            <a href="editar_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-warning">Editar</a>
+                            <a href="eliminar_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-danger">Eliminar</a>
