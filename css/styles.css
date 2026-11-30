@@ -66,27 +66,6 @@ h6 {
     color: var(--color-secundario) !important;
 }
 
-
-/* SECCIÓN PRINCIPAL O HERO */
-
-/* Establecer el espacio interior de la sección principal. */
-.hero {
-    padding: 100px 0;
-}
-
-/* Definir el tamaño y el margen inferior del título principal. */
-.hero h1 {
-    font-size: 4rem;
-    margin-bottom: 20px;
-}
-
-/* Limitar el ancho del párrafo y centrarlo horizontalmente. */
-.hero p {
-    max-width: 700px;
-    margin: 0 auto 30px;
-}
-
-
 /* BOTONES */
 
 /* Redondear las esquinas de todos los botones. */

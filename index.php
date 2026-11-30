@@ -1,7 +1,3 @@
-
-<!-- Pendiente de incorporar la barra de búsqueda definida en los wireframes de la página de inicio,
-para mantener la correspondencia entre el diseño documentado y la interfaz implementada. -->
-
 <?php
 
 // Definir una constante para permitir el acceso a los archivos protegidos.
