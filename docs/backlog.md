@@ -207,7 +207,19 @@ Para enriquecer la experiencia de uso.
 - Los recursos incluyen controles de reproducción.
 
 ---
+### HU-12 — Integración de recursos multimedia
 
+**Como usuario**, quiero visualizar recursos multimedia relacionados con las recetas para disfrutar de una experiencia más completa.
+
+**Criterios de aceptación:**
+
+- La aplicación incluye al menos cinco imágenes.
+- Al menos una imagen está optimizada.
+- Se incorpora un recurso de audio.
+- Se incorpora un recurso de vídeo.
+- Se crea una animación breve a partir de imágenes fijas.
+- Los elementos de audio y vídeo disponen de controles.
+- Se documentan los autores, las fuentes y las licencias de los recursos utilizados.
 # Planificación por Sprint
 
 ## Sprint 1

@@ -1,5 +1,15 @@
 # Diseño de interfaz y navegación
+## Diseño de la interfaz
 
+La interfaz de Saboria utiliza una barra de navegación superior que permite acceder a las diferentes secciones de la aplicación.
+
+El diseño utiliza una combinación de colores coherente con la temática de cocina y recetas.
+
+Los botones y elementos interactivos muestran cambios visuales al pasar el cursor, sin utilizar transiciones ni animaciones.
+
+La aplicación dispone de un tema claro y un tema oscuro para ofrecer dos alternativas de visualización.
+
+El diseño se adapta a diferentes tamaños de pantalla mediante CSS y Bootstrap.
 ## Herramienta utilizada
 
 Los wireframes de la aplicación han sido diseñados utilizando Figma.

@@ -1,79 +1,76 @@
 
 <?php
 
-    // Definir una constante para permitir el acceso a los archivos protegidos.
-    define('ACCESO_PERMITIDO', true);
+// Definir una constante para permitir el acceso a los archivos protegidos.
+define('ACCESO_PERMITIDO', true);
 
-    // Incluir la conexión con la base de datos.
-    require_once __DIR__ . '/../includes/conexion.php';
+// Incluir la conexión con la base de datos.
+require_once __DIR__ . '/../includes/conexion.php';
 
-    // Incluir las funciones auxiliares de la aplicación.
-    require_once __DIR__ . '/../includes/funciones.php';
+// Incluir las funciones auxiliares de la aplicación.
+require_once __DIR__ . '/../includes/funciones.php';
 
+// Calcular automáticamente la ruta base del proyecto.
+$ruta_proyecto = str_replace('\\', '/', realpath(dirname(__DIR__)));
+$document_root = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']));
 
-    try {
+$ruta_base = substr($ruta_proyecto, strlen($document_root));
+$ruta_base = '/' . trim($ruta_base, '/');
 
-        // Recuperar el texto introducido en el buscador.
-        // Si no se ha enviado ningún valor, se asigna una cadena vacía.
-        // trim() elimina los espacios sobrantes al principio y al final.
-        $busqueda = trim($_GET['buscar'] ?? '');
+if ($ruta_base === '/') {
+    $ruta_base = '';
+}
 
+try {
 
-        // Recuperar la categoría seleccionada en el formulario.
-        // Si no se ha seleccionado ninguna, se asigna una cadena vacía.
-        $categoria = $_GET['categoria'] ?? '';
+    // Recuperar el texto introducido en el buscador.
+    $busqueda = trim($_GET['buscar'] ?? '');
 
+    // Recuperar la categoría seleccionada.
+    $categoria = $_GET['categoria'] ?? '';
 
-        // Comprobar que el identificador de categoría contiene únicamente números.
-        // ctype_digit() devuelve true si todos los caracteres son dígitos.
-        if ($categoria !== '' && !ctype_digit($categoria)) {
-
-            // Si la categoría no es válida, se elimina el filtro.
-            $categoria = '';
-
-        }
-
-
-        // Recuperar todas las categorías disponibles para mostrarlas en el selector.
-        $categorias = obtenerCategorias($pdo);
-
-
-        // Recuperar las recetas aplicando los filtros de búsqueda y categoría.
-        $recetas = obtenerRecetas($pdo, $busqueda, $categoria);
-
-
-    } catch (PDOException $e) {
-
-        // Registrar el error técnico en los registros del servidor.
-        error_log('Error al recuperar las recetas: ' . $e->getMessage());
-
-        // Mostrar un mensaje de error al usuario.
-        $error = 'No se pudieron cargar las recetas.';
-
+    // Comprobar que el identificador de categoría contiene únicamente números.
+    if ($categoria !== '' && !ctype_digit($categoria)) {
+        $categoria = '';
     }
 
+    // Recuperar todas las categorías disponibles.
+    $categorias = obtenerCategorias($pdo);
 
-    // Incluir la cabecera común de la aplicación.
-    include __DIR__ . '/../includes/header.php';
+    // Recuperar las recetas aplicando los filtros.
+    $recetas = obtenerRecetas($pdo, $busqueda, $categoria);
+
+} catch (PDOException $e) {
+
+    // Registrar el error técnico en los registros del servidor.
+    error_log('Error al recuperar las recetas: ' . $e->getMessage());
+
+    // Mostrar un mensaje de error al usuario.
+    $error = 'No se pudieron cargar las recetas.';
+}
+
+// Incluir la cabecera común de la aplicación.
+include __DIR__ . '/../includes/header.php';
 
 ?>
-
 
 <!-- Contenedor principal de la página de recetas. -->
 <main class="container mt-5">
 
-    <!-- Título principal de la página. -->
-    <h1 class="text-center mb-4">Nuestras recetas</h1>
+    <!-- Título principal acompañado del GIF animado de la sartén. -->
+    <div class="d-flex justify-content-center align-items-center gap-3 mb-4">
+        <h1 class="mb-0">Nuestras recetas</h1>
 
+        <img src="<?= $ruta_base ?>/img/gif/giftsarten.gif"
+             alt="Sartén cocinando"
+             class="sarten-animada">
+    </div>
 
-    <!-- Formulario de búsqueda de recetas.
-         Utiliza GET para enviar los filtros a la propia página. -->
+    <!-- Formulario de búsqueda de recetas mediante GET. -->
     <form method="GET" action="receta.php" class="mb-4">
 
-        <!-- Fila de Bootstrap para organizar los campos del formulario
-             y adaptarlos a distintos tamaños de pantalla. -->
+        <!-- Fila de Bootstrap para organizar los campos del formulario. -->
         <div class="row g-3">
-
 
             <!-- Columna del buscador de recetas. -->
             <div class="col-md-6">
@@ -82,10 +79,14 @@
 
                 <!-- Campo para introducir el nombre o texto que se desea buscar.
                      Se conserva el texto introducido anteriormente. -->
-                <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
+                <input type="text"
+                       name="buscar"
+                       id="buscar"
+                       class="form-control"
+                       placeholder="Ejemplo: Tortitas"
+                       value="<?= escapar($busqueda) ?>">
 
             </div>
-
 
             <!-- Columna del selector de categorías. -->
             <div class="col-md-4">
@@ -97,12 +98,10 @@
                     <!-- Opción para mostrar recetas de todas las categorías. -->
                     <option value="">Todas las categorías</option>
 
-
                     <!-- Recorrer las categorías recuperadas de la base de datos. -->
                     <?php foreach ($categorias as $cat): ?>
 
-                        <!-- Mostrar cada categoría como una opción del selector.
-                             La categoría seleccionada anteriormente se mantiene marcada. -->
+                        <!-- Mantener seleccionada la categoría elegida anteriormente. -->
                         <option
                             value="<?= (int) $cat['id_categoria'] ?>"
                             <?= (string) $categoria === (string) $cat['id_categoria'] ? 'selected' : '' ?>>
@@ -116,7 +115,6 @@
                 </select>
 
             </div>
-
 
             <!-- Columna del botón de búsqueda. -->
             <div class="col-md-2 d-flex align-items-end">
@@ -132,10 +130,8 @@
 
     </form>
 
-
     <!-- Comprobar si se ha recibido un mensaje mediante la URL. -->
     <?php if (isset($_GET['mensaje'])): ?>
-
 
         <!-- Mostrar un mensaje si se ha creado una receta correctamente. -->
         <?php if ($_GET['mensaje'] === 'creada'): ?>
@@ -144,7 +140,6 @@
                 La receta se ha creado correctamente.
             </div>
 
-
         <!-- Mostrar un mensaje si se ha eliminado una receta correctamente. -->
         <?php elseif ($_GET['mensaje'] === 'eliminada'): ?>
 
@@ -152,17 +147,21 @@
                 La receta se ha eliminado correctamente.
             </div>
 
+        <!-- Mostrar un mensaje si se ha editado una receta correctamente. -->
+        <?php elseif ($_GET['mensaje'] === 'actualizada'): ?>
+
+            <div class="alert alert-success">
+                La receta se ha actualizado correctamente.
+            </div>
+
         <?php endif; ?>
 
     <?php endif; ?>
 
-
     <!-- Comprobar si se ha producido algún error al recuperar las recetas. -->
     <?php if (!empty($error)): ?>
 
-        <!-- Mostrar el mensaje de error. -->
-        <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-
+        <div class="alert alert-danger"><?= escapar($error) ?></div>
 
     <!-- Comprobar si la búsqueda no ha devuelto ninguna receta. -->
     <?php elseif (empty($recetas)): ?>
@@ -171,13 +170,11 @@
             No se han encontrado recetas con esos filtros.
         </div>
 
-
     <!-- Si existen recetas, mostrar sus tarjetas. -->
     <?php else: ?>
 
         <!-- Fila de Bootstrap para organizar las tarjetas de recetas. -->
         <div class="row g-4">
-
 
             <!-- Recorrer todas las recetas recuperadas de la base de datos. -->
             <?php foreach ($recetas as $receta): ?>
@@ -188,29 +185,30 @@
                     <!-- Tarjeta de Bootstrap que contiene la información de la receta. -->
                     <div class="card h-100">
 
-
                         <!-- Comprobar si la receta tiene una imagen asociada. -->
                         <?php if (!empty($receta['imagen'])): ?>
 
-                            <!-- Mostrar la imagen de la receta.
-                                 htmlspecialchars() evita interpretar contenido como código HTML. -->
-                            <img src="<?= htmlspecialchars($receta['imagen']) ?>" class="card-img-top" alt="<?= htmlspecialchars($receta['nombre']) ?>">
+                            <!-- Mostrar la imagen de la receta. -->
+                            <img src="<?= escapar($receta['imagen']) ?>"
+                                 class="card-img-top"
+                                 alt="<?= escapar($receta['nombre']) ?>">
 
                         <?php endif; ?>
 
-
-                        <!-- Cuerpo de la tarjeta con los datos principales de la receta. -->
+                        <!-- Cuerpo de la tarjeta con los datos principales. -->
                         <div class="card-body">
 
                             <!-- Mostrar el nombre de la receta. -->
-                            <h2 class="card-title"><?= htmlspecialchars($receta['nombre']) ?></h2>
+                            <h2 class="card-title"><?= escapar($receta['nombre']) ?></h2>
 
-                            <!-- Mostrar la categoría a la que pertenece la receta. -->
-                            <p class="card-text">Categoría: <?= htmlspecialchars($receta['categoria']) ?></p>
+                            <!-- Mostrar la categoría de la receta. -->
+                            <p class="card-text">
+                                Categoría: <?= escapar($receta['categoria']) ?>
+                            </p>
 
-
-                            <!-- Enlace al detalle de la receta utilizando su identificador. -->
-                            <a href="detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver receta -></a>
+                            <!-- Enlace al detalle de la receta. -->
+                            <a href="detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>"
+                               class="btn btn-primary">Ver receta -&gt;</a>
 
                         </div>
 
@@ -225,7 +223,6 @@
     <?php endif; ?>
 
 </main>
-
 
 <!-- Incluir el pie de página común de la aplicación. -->
 <?php include __DIR__ . '/../includes/footer.php'; ?>
