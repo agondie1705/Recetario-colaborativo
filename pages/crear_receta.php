@@ -168,7 +168,7 @@
             header('Location: receta.php?mensaje=creada');
             exit;
 
-        } catch (Exception $e) {
+        } catch (PDOException $e) {
 
             // Deshacer los cambios si existe una transacción activa
             if ($pdo->inTransaction()) {
@@ -177,7 +177,7 @@
 
             $error = $e->getMessage();
 
-        } catch (PDOException $e) {
+        } catch (Exception $e) {
 
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
@@ -228,7 +228,7 @@
 
     <?php if (!empty($categorias)): ?>
 
-        <form action="" method="POST" id="form-receta" enctype="multipart/form-data">
+        <form action="" method="POST" id="form-receta" >
 
             <!-- Nombre -->
             <div class="mb-3">

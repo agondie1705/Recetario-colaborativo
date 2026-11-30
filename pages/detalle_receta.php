@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../css/styles.css">
 <?php
 
     define('ACCESO_PERMITIDO', true);

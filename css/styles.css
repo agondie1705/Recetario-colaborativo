@@ -242,22 +242,3 @@ footer {
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
-
-/* RESPONSIVE */
-
-@media (max-width: 991px) {
-
-    .hero {
-        padding-top: 45px;
-        padding-bottom: 45px;
-    }
-
-    .hero h1 {
-        font-size: 3rem;
-    }
-
-    .hero-video {
-        margin-top: 10px;
-    }
-
-}

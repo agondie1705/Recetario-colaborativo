@@ -25,9 +25,9 @@
 
 
     <!-- Ruta centralizada para cargar correctamente los estilos desde cualquier página. -->
-    <link rel="stylesheet" href="<?= $ruta_base ?>.\css\styles.css">
-    <link rel="stylesheet" href="<?= $ruta_base ?>.\css\responsive.css">
-    <link rel="stylesheet" href="<?= $ruta_base ?>.\css\tema-oscuro.css">
+    <link rel="stylesheet" href="<?= $ruta_base ?>/css/styles.css">
+    <link rel="stylesheet" href="<?= $ruta_base ?>/css/responsive.css">
+    <link rel="stylesheet" href="<?= $ruta_base ?>/css/tema-oscuro.css">
 </head>
 <body>
 
