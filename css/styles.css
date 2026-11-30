@@ -1,4 +1,8 @@
 
+/* VARIABLES GLOBALES DE LA APLICACIÓN */
+
+/* Definir colores, sombras y medidas reutilizables
+   para mantener una apariencia visual coherente en toda la web. */
 :root {
     --color-principal: #1E293B;
     --color-secundario: #D6B89C;
@@ -11,12 +15,18 @@
     --radio: 15px;
 }
 
+
+/* ESTILOS GENERALES */
+
+/* Establecer el color de fondo, el color del texto
+   y la tipografía principal de toda la página. */
 body {
     background-color: var(--color-fondo);
     color: var(--color-texto);
     font-family: Inter, Arial, sans-serif;
 }
 
+/* Aplicar el mismo estilo a todos los encabezados. */
 h1,
 h2,
 h3,
@@ -28,67 +38,95 @@ h6 {
     font-weight: 700;
 }
 
+
+/* BARRA DE NAVEGACIÓN */
+
+/* Personalizar la barra de navegación principal. */
 .navbar {
     background-color: var(--color-principal) !important;
     padding: 15px 0;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
+/* Establecer el color y el grosor de la letra del logotipo. */
 .navbar-brand {
     color: #FFFFFF !important;
     font-weight: 700;
 }
 
+/* Establecer el color blanco para los enlaces del menú. */
 .nav-link {
     color: #FFFFFF !important;
 }
 
+/* Cambiar el color de los enlaces cuando el usuario
+   pasa el cursor por encima o los selecciona mediante el teclado. */
 .nav-link:hover,
 .nav-link:focus {
     color: var(--color-secundario) !important;
 }
 
+
+/* SECCIÓN PRINCIPAL O HERO */
+
+/* Establecer el espacio interior de la sección principal. */
 .hero {
     padding: 100px 0;
 }
 
+/* Definir el tamaño y el margen inferior del título principal. */
 .hero h1 {
     font-size: 4rem;
     margin-bottom: 20px;
 }
 
+/* Limitar el ancho del párrafo y centrarlo horizontalmente. */
 .hero p {
     max-width: 700px;
     margin: 0 auto 30px;
 }
 
+
+/* BOTONES */
+
+/* Redondear las esquinas de todos los botones. */
 .btn {
     border-radius: 10px;
 }
 
+/* Personalizar los botones principales. */
 .btn-primary {
     background-color: var(--color-principal);
     border-color: var(--color-principal);
     color: #FFFFFF;
 }
 
+/* Cambiar el fondo y el borde de los botones principales
+   cuando el usuario pasa el cursor o los selecciona. */
 .btn-primary:hover,
 .btn-primary:focus {
     background-color: #16202E;
     border-color: #16202E;
 }
 
+/* Definir el aspecto de los botones secundarios sin relleno. */
 .btn-outline-primary {
     color: var(--color-principal);
     border-color: var(--color-principal);
 }
 
+/* Cambiar el aspecto de los botones secundarios al interactuar. */
 .btn-outline-primary:hover {
     background-color: var(--color-principal);
     border-color: var(--color-principal);
     color: #FFFFFF;
 }
 
+
+/* TARJETAS Y APARTADOS DE RECETAS */
+
+/* Aplicar el mismo fondo, bordes redondeados y sombra
+   a las tarjetas y a las diferentes secciones del detalle de receta. */
 .card,
 .imagen-receta,
 .informacion-receta,
@@ -99,21 +137,31 @@ h6 {
     box-shadow: var(--sombra);
 }
 
+/* Eliminar el borde de las tarjetas y ocultar el contenido
+   que sobresalga de sus límites. */
 .card {
     border: none;
     overflow: hidden;
 }
 
+/* Personalizar los títulos de las tarjetas. */
 .card-title {
     color: var(--color-principal);
     font-weight: 600;
 }
 
+/* Establecer la altura de las imágenes de las tarjetas
+   y adaptar su contenido sin deformarlo. */
 .card img {
     height: 220px;
     object-fit: cover;
 }
 
+
+/* DISTRIBUCIÓN DEL DETALLE DE RECETA */
+
+/* Crear una cuadrícula de dos columnas
+   con el mismo tamaño y separación entre sus elementos. */
 .contenedor-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -121,6 +169,8 @@ h6 {
     gap: 30px;
 }
 
+/* Aplicar espaciado interior y distribución vertical
+   a los diferentes apartados del detalle de receta. */
 .imagen-receta,
 .informacion-receta,
 .ingredientes-receta,
@@ -131,6 +181,8 @@ h6 {
     justify-content: flex-start;
 }
 
+/* Adaptar las imágenes al ancho disponible,
+   limitar su altura y redondear sus esquinas. */
 .imagen-receta img {
     width: 100%;
     height: 100%;
@@ -139,6 +191,11 @@ h6 {
     border-radius: 10px;
 }
 
+
+/* CAMPOS DE FORMULARIO */
+
+/* Establecer el fondo, el color del texto, el borde
+   y las esquinas de los campos de entrada. */
 input,
 textarea,
 select {
@@ -148,6 +205,7 @@ select {
     border-radius: 8px;
 }
 
+/* Resaltar los campos cuando el usuario los selecciona. */
 input:focus,
 textarea:focus,
 select:focus {
@@ -155,10 +213,12 @@ select:focus {
     outline: 2px solid rgba(214, 184, 156, 0.25);
 }
 
+/* Marcar visualmente los campos que contienen errores de validación. */
 .campo-invalido {
     border: 2px solid #DC3545 !important;
 }
 
+/* Dar formato a los mensajes de error de los formularios. */
 .mensaje-error {
     display: block;
     color: #DC3545;
@@ -166,6 +226,11 @@ select:focus {
     margin-top: 5px;
 }
 
+
+/* PIE DE PÁGINA */
+
+/* Personalizar el pie de página con separación superior,
+   espaciado interior, texto centrado y borde superior. */
 footer {
     margin-top: 60px;
     padding: 20px;
@@ -173,21 +238,32 @@ footer {
     border-top: 1px solid var(--color-borde);
     color: var(--color-texto-secundario);
 }
+
+
+/* DESACTIVACIÓN DE ANIMACIONES Y TRANSICIONES */
+
+/* Desactivar todas las transiciones y animaciones
+   de los elementos de la página. */
 * {
     transition: none !important;
     animation: none !important;
 }
-/* HERO PRINCIPAL */
 
+
+/* PERSONALIZACIÓN DEL HERO PRINCIPAL */
+
+/* Ajustar el espaciado superior e inferior de la sección principal. */
 .hero {
     padding-top: 70px;
     padding-bottom: 70px;
 }
 
+/* Alinear el contenido de la sección principal a la izquierda. */
 .hero-contenido {
     text-align: left;
 }
 
+/* Dar formato a la etiqueta informativa que aparece en el hero. */
 .hero-etiqueta {
     display: inline-block;
     color: var(--color-principal);
@@ -200,34 +276,45 @@ footer {
     margin-bottom: 20px;
 }
 
+/* Ajustar el tamaño y el margen del título principal del hero. */
 .hero h1 {
     font-size: 4rem;
     margin-bottom: 15px;
 }
 
+/* Limitar el ancho del texto descriptivo del hero
+   y establecer su color y separación inferior. */
 .hero p {
     max-width: 500px;
     margin-bottom: 30px;
     color: var(--color-texto-secundario);
 }
 
+/* Establecer el tamaño y el margen del subtítulo del hero. */
 .hero h2 {
     font-size: 1.5rem;
     margin-bottom: 20px;
 }
 
+/* Limitar el ancho del formulario de búsqueda. */
 .formulario-busqueda {
     max-width: 500px;
 }
 
+/* Organizar los botones del hero en una fila,
+   permitiendo que pasen a otra línea si no hay espacio suficiente. */
 .hero-botones {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
-/* VÍDEO */
 
+/* VÍDEO DE LA PÁGINA PRINCIPAL */
+
+/* Definir el contenedor del vídeo,
+   ocultar el contenido que sobresalga,
+   redondear las esquinas y aplicar una sombra. */
 .hero-video {
     width: 100%;
     overflow: hidden;
@@ -236,6 +323,9 @@ footer {
     background-color: var(--color-principal);
 }
 
+/* Adaptar el vídeo al ancho de su contenedor,
+   mantener una proporción de 16:9
+   y ajustar su contenido sin deformarlo. */
 .hero-video video {
     display: block;
     width: 100%;
