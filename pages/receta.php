@@ -3,22 +3,21 @@
 
     define('ACCESO_PERMITIDO', true);
     require_once __DIR__ . '/../includes/conexion.php';
+    require_once __DIR__ . '/../includes/funciones.php';
 
     try {
+        //recoge el texto del buscador y la categoría seleccionada, si no hay nada en el buscador, se asigna una cadena vacía
+        $busqueda = trim($_GET['buscar'] ?? '');
 
-        // Recuperar recetas y sus categorías
-        $sql = "SELECT
-                    r.id_receta,
-                    r.nombre,
-                    r.imagen,
-                    c.nombre_categoria AS categoria
-                FROM receta r
-                INNER JOIN categoria c
-                    ON r.id_categoria = c.id_categoria
-                ORDER BY r.id_receta ASC";
+        $categoria = $_GET['categoria'] ?? '';
+        //ctype_digit() verifica si la cadena contiene solo dígitos
+        if ($categoria !== '' && !ctype_digit($categoria)) {
+            // Si la categoría no es un número válido, se asigna una cadena vacía
+            $categoria = '';
+        }
+        $categorias = obtenerCategorias($pdo);
 
-        $consulta = $pdo->query($sql);
-        $recetas = $consulta->fetchAll();
+        $recetas = obtenerRecetas($pdo, $busqueda, $categoria);
 
     } catch (PDOException $e) {
 
@@ -33,9 +32,49 @@
 ?>
 
 <main class="container mt-5">
-
+<!-- ponemos una barra de busqueda en recetas y hacemos que sea responsive con bootstrap -->
     <h1 class="text-center mb-4">Nuestras recetas</h1>
+        <form method="GET" action="receta.php" class="mb-4">
 
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <label for="buscar" class="form-label">Buscar receta</label>
+                <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label for="categoria" class="form-label">Categoría</label>
+                <select name="categoria" id="categoria" class="form-select">
+                    <option value="">Todas las categorías</option>
+
+                    <?php foreach ($categorias as $cat): ?>
+
+                        <option
+                            value="<?= (int) $cat['id_categoria'] ?>"
+                            <?= (string) $categoria === (string) $cat['id_categoria'] ? 'selected' : '' ?>>
+                            <?= escapar($cat['nombre_categoria']) ?>
+                        </option>
+
+                    <?php endforeach; ?>
+                </select>
+
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Buscar
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
     <?php if (isset($_GET['mensaje'])): ?>
 
         <?php if ($_GET['mensaje'] === 'creada'): ?>
@@ -60,7 +99,9 @@
 
     <?php elseif (empty($recetas)): ?>
 
-        <div class="alert alert-info">Todavía no hay recetas disponibles.</div>
+        <div class="alert alert-info">
+            No se han encontrado recetas con esos filtros.
+        </div>
 
     <?php else: ?>
 

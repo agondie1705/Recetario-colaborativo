@@ -1,8 +1,17 @@
 
 <?php
 // Ruta base del proyecto para utilizarla desde cualquier página.
-$ruta_base = '/Recetario-colaborativo';
-?>
+// Detectar automáticamente la ruta base del proyecto.
+// Detectar automáticamente la ruta base del proyecto.
+    $ruta_proyecto = str_replace('\\', '/', realpath(dirname(__DIR__)));
+    $document_root = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']));
+
+    $ruta_base = substr($ruta_proyecto, strlen($document_root));
+    $ruta_base = '/' . trim($ruta_base, '/');
+
+    if ($ruta_base === '/') {
+        $ruta_base = '';
+    }?>
 
 <!DOCTYPE html>
 <html lang="es">
