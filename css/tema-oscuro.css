@@ -1,31 +1,95 @@
 
-/* TEMA CLARO */
-body[data-tema="claro"] {
-    background-color: #ffffff;
-    color: #222222;
-}
-
-/* TEMA OSCURO */
 body[data-tema="oscuro"] {
-    background-color: #181818;
-    color: #f1f1f1;
+    --color-principal: #D6B89C;
+    --color-secundario: #E8C9A9;
+    --color-fondo: #0F172A;
+    --color-tarjeta: #273449;
+    --color-texto: #F8FAFC;
+    --color-texto-secundario: #CBD5E1;
+    --color-borde: #334155;
+    --sombra: 0 5px 15px rgba(0, 0, 0, 0.25);
 }
 
-/* Enlaces del tema oscuro */
-body[data-tema="oscuro"] a {
-    color: #8ab4f8;
+body[data-tema="oscuro"] .navbar {
+    background-color: #1E293B !important;
 }
 
-/* Campos de formulario del tema oscuro */
+body[data-tema="oscuro"] .navbar-brand,
+body[data-tema="oscuro"] .nav-link {
+    color: #F8FAFC !important;
+}
+
+body[data-tema="oscuro"] .nav-link:hover,
+body[data-tema="oscuro"] .nav-link:focus {
+    color: #E8C9A9 !important;
+}
+
+body[data-tema="oscuro"] .btn-primary {
+    background-color: #D6B89C;
+    border-color: #D6B89C;
+    color: #1E293B;
+}
+
+body[data-tema="oscuro"] .btn-primary:hover {
+    background-color: #E8C9A9;
+    border-color: #E8C9A9;
+    color: #1E293B;
+}
+
+body[data-tema="oscuro"] .btn-outline-primary {
+    color: #D6B89C;
+    border-color: #D6B89C;
+}
+
+body[data-tema="oscuro"] .btn-outline-primary:hover {
+    background-color: #D6B89C;
+    color: #1E293B;
+}
+
 body[data-tema="oscuro"] input,
 body[data-tema="oscuro"] textarea,
 body[data-tema="oscuro"] select {
-    background-color: #292929;
-    color: #ffffff;
-    border: 1px solid #666666;
+    background-color: #1E293B;
+    color: #F8FAFC;
+    border-color: #334155;
 }
 
-/* Botones del tema oscuro */
-body[data-tema="oscuro"] button {
-    color: #ffffff;
+body[data-tema="oscuro"] input::placeholder,
+body[data-tema="oscuro"] textarea::placeholder {
+    color: #CBD5E1;
+    opacity: 1;
+}
+
+body[data-tema="oscuro"] input:focus,
+body[data-tema="oscuro"] textarea:focus,
+body[data-tema="oscuro"] select:focus {
+    border-color: #D6B89C;
+    outline-color: rgba(214, 184, 156, 0.3);
+}
+
+body[data-tema="oscuro"] .dropdown-menu {
+    background-color: #273449;
+    border-color: #334155;
+}
+
+body[data-tema="oscuro"] .dropdown-item {
+    color: #F8FAFC;
+}
+
+body[data-tema="oscuro"] .dropdown-item:hover,
+body[data-tema="oscuro"] .dropdown-item:focus {
+    background-color: #334155;
+    color: #E8C9A9;
+}
+
+body[data-tema="oscuro"] .table {
+    --bs-table-color: #F8FAFC;
+    --bs-table-bg: #273449;
+    --bs-table-border-color: #334155;
+}
+
+body[data-tema="oscuro"] button:focus-visible,
+body[data-tema="oscuro"] a:focus-visible {
+    outline: 2px solid #E8C9A9;
+    outline-offset: 3px;
 }

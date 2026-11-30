@@ -228,13 +228,13 @@
 
     <?php if (!empty($categorias)): ?>
 
-        <form action="" method="POST" id="form-receta" enctype="multipart/form-data" data-validar>
+        <form action="" method="POST" id="form-receta" enctype="multipart/form-data">
 
             <!-- Nombre -->
             <div class="mb-3">
 
                <label for="nombre">Nombre de la receta</label>
-                <input type="text" id="nombre" name="nombre" required minlength="3"  maxlength="100" data-campo>
+                <input type="text" id="nombre" name="nombre" required minlength="3"  maxlength="100">
             </div>
 
             <!-- Categoría -->
@@ -260,8 +260,8 @@
             <!-- Descripción -->
             <div class="mb-3">
 
-                <label for="descripcion">Descripción</label>
-                <textarea id="descripcion" name="descripcion" required maxlength="500" data-contador="#contador-descripcion" data-campo></textarea>
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea name="descripcion" id="descripcion" class="form-control" rows="3" required><?= htmlspecialchars($descripcion) ?></textarea>
 
             </div>
 
