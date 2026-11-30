@@ -40,7 +40,7 @@
 
             <div class="col-md-6">
 
-                <label for="buscar" class="form-label">Buscar receta</label>
+                <label for="buscar" class="form-label">Buscar receta -></label>
                 <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
 
             </div>
@@ -123,9 +123,7 @@
                             <h2 class="card-title"><?= htmlspecialchars($receta['nombre']) ?></h2>
                             <p class="card-text">Categoría: <?= htmlspecialchars($receta['categoria']) ?></p>
 
-                            <a href="detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver receta</a>
-                            <a href="editar_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-warning">Editar</a>
-                            <a href="eliminar_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-danger">Eliminar</a>
+                            <a href="detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver receta -></a>
                         
                         </div>
                     </div>

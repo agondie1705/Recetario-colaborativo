@@ -56,7 +56,7 @@ try {
 
                 <div class="col-md-6">
 
-                    <label for="buscar" class="form-label">Buscar receta</label>
+                    <label for="buscar" class="form-label">Buscar receta -></label>
                     <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
 
                 </div>
@@ -91,9 +91,9 @@ try {
             </div>
 
         </form>
-    <a href="./pages/receta.php" class="btn btn-primary">Ver receta</a>
+    <a href="./pages/receta.php" class="btn btn-primary">Ver receta -></a>
 
-    <a href="./pages/crear_receta.php" class="btn btn-outline-primary">Crear receta</a>
+    <a href="./pages/crear_receta.php" class="btn btn-outline-primary">Crear receta +</a>
 
 </section>
 
@@ -129,7 +129,7 @@ try {
 
                             <h5 class="card-title"><?= htmlspecialchars($receta['nombre']) ?></h5>
 
-                            <a href="./pages/detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver detalle</a>
+                            <a href="./pages/detalle_receta.php?id=<?= (int) $receta['id_receta'] ?>" class="btn btn-primary">Ver detalle -></a>
 
                         </div>
 

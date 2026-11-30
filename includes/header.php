@@ -66,7 +66,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= $ruta_base ?>/pages/crear_receta.php">Crear receta</a>
+                        <a class="nav-link" href="<?= $ruta_base ?>/pages/crear_receta.php">Crear receta +</a>
                     </li>
    
                     <!-- Se unifican las rutas del menú para garantizar la navegación desde cualquier página. -->

@@ -85,6 +85,12 @@
                     <h2>Descripción</h2>
                     <p><?= nl2br(htmlspecialchars($receta['descripcion'])) ?></p>
                 </section>
+                <!--botones Editar receta y Eliminar receta -->
+                <div class="mb-4">
+                    <a href="editar_receta.php?id=<?= $receta['id_receta'] ?>" class="btn btn-primary me-2">Editar receta</a>
+                    <a href="eliminar_receta.php?id=<?= $receta['id_receta'] ?>" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar esta receta?');">Eliminar receta</a>
+                </div>
+
             </div>
             <div class="ingredientes-receta">
                 <section class="mb-4">
