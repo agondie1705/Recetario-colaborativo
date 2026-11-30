@@ -36,7 +36,7 @@ try {
 
 <section class="hero container text-center">
 
-    <h1>Recetario Colaborativo</h1>
+    <h1>Saboria</h1>
 
     <p class="lead">Descubre, crea y comparte recetas de cocina.</p>
 

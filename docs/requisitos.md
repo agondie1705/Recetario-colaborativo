@@ -2,7 +2,7 @@
 
 ## 1. Objetivo de la aplicación
 
-El objetivo de este proyecto es desarrollar una aplicación web denominada **Recetario Colaborativo**, que permita almacenar, consultar y gestionar recetas de cocina mediante una interfaz sencilla y accesible.
+El objetivo de este proyecto es desarrollar una aplicación web denominada **Saboria**, que permita almacenar, consultar y gestionar recetas de cocina mediante una interfaz sencilla y accesible.
 
 La aplicación facilitará la organización de recetas a través de categorías e ingredientes, permitiendo además realizar operaciones de creación, consulta, modificación y eliminación sobre los datos almacenados.
 
@@ -10,7 +10,7 @@ La aplicación facilitará la organización de recetas a través de categorías 
 
 ## 2. Público objetivo
 
-El Recetario Colaborativo está dirigido a usuarios interesados en la cocina que desean disponer de una herramienta sencilla para organizar y consultar recetas.
+Saboria está dirigida a usuarios interesados en la cocina que desean disponer de una herramienta sencilla para organizar y consultar recetas.
 
 El público objetivo principal incluye:
 
@@ -167,7 +167,7 @@ Estas características podrían incorporarse en futuras versiones.
 
 ## 8. Propuesta inicial
 
-La propuesta consiste en desarrollar una aplicación web de gestión de recetas de cocina llamada **Recetario Colaborativo**.
+La propuesta consiste en desarrollar una aplicación web de gestión de recetas de cocina llamada **Saboria**.
 
 La aplicación permitirá consultar, crear, modificar y eliminar recetas almacenadas en una base de datos relacional. Cada receta estará asociada a una categoría y a varios ingredientes, permitiendo una organización eficiente de la información.
 

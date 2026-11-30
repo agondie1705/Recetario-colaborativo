@@ -32,7 +32,15 @@
         <div class="container">
 
             <!-- El logotipo utiliza la ruta base para volver siempre a la página principal. -->
-            <a class="navbar-brand" href="<?= $ruta_base ?>/index.php">Recetario Colaborativo</a>
+            <a class="navbar-brand d-flex align-items-center" href="<?= $ruta_base ?>/index.php">
+
+                <img src="<?= $ruta_base ?>/img/logos/logo.svg"
+                    alt="Saboria"
+                    height="38">
+
+            
+
+            </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
 
