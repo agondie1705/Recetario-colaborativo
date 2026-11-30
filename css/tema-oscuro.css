@@ -1,0 +1,31 @@
+
+/* TEMA CLARO */
+body[data-tema="claro"] {
+    background-color: #ffffff;
+    color: #222222;
+}
+
+/* TEMA OSCURO */
+body[data-tema="oscuro"] {
+    background-color: #181818;
+    color: #f1f1f1;
+}
+
+/* Enlaces del tema oscuro */
+body[data-tema="oscuro"] a {
+    color: #8ab4f8;
+}
+
+/* Campos de formulario del tema oscuro */
+body[data-tema="oscuro"] input,
+body[data-tema="oscuro"] textarea,
+body[data-tema="oscuro"] select {
+    background-color: #292929;
+    color: #ffffff;
+    border: 1px solid #666666;
+}
+
+/* Botones del tema oscuro */
+body[data-tema="oscuro"] button {
+    color: #ffffff;
+}

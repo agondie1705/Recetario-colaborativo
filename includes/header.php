@@ -21,6 +21,7 @@
     <title>Recetario Colaborativo</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/tema-oscuro.css">
 
     <!-- Ruta centralizada para cargar correctamente los estilos desde cualquier página. -->
     <link rel="stylesheet" href="<?= $ruta_base ?>.\css\styles.css">
@@ -46,6 +47,10 @@
 
                 <span class="navbar-toggler-icon"></span>
 
+            </button>
+
+            <button type="button" id="cambiar-tema">
+                Cambiar tema
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
