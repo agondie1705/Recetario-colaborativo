@@ -22,6 +22,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/Recetario-colaborativo/css/style.css">
+    <link rel="stylesheet" href="/Recetario-colaborativo/css/responsive.css">
     <link rel="stylesheet" href="/Recetario-colaborativo/css/tema-oscuro.css">
 
     <!-- Ruta centralizada para cargar correctamente los estilos desde cualquier página. -->
