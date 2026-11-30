@@ -11,7 +11,8 @@
 
     if ($ruta_base === '/') {
         $ruta_base = '';
-    }?>
+    }
+?>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -21,12 +22,12 @@
     <title>Recetario Colaborativo</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/Recetario-colaborativo/css/style.css">
-    <link rel="stylesheet" href="/Recetario-colaborativo/css/responsive.css">
-    <link rel="stylesheet" href="/Recetario-colaborativo/css/tema-oscuro.css">
+
 
     <!-- Ruta centralizada para cargar correctamente los estilos desde cualquier página. -->
     <link rel="stylesheet" href="<?= $ruta_base ?>.\css\styles.css">
+    <link rel="stylesheet" href="<?= $ruta_base ?>.\css\responsive.css">
+    <link rel="stylesheet" href="<?= $ruta_base ?>.\css\tema-oscuro.css">
 </head>
 <body>
 
@@ -51,8 +52,8 @@
 
             </button>
 
-            <button type="button" id="cambiar-tema">
-                Cambiar tema
+            <button type="button" id="cambiar-tema" class="btn btn-primary me-2">
+                ☾
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">

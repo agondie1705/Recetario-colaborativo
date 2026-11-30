@@ -66,16 +66,8 @@ try {
 
                 <div class="mb-3">
 
-                    <label for="buscar" class="form-label">Buscar receta</label>
-
-                    <input
-                        type="text"
-                        name="buscar"
-                        id="buscar"
-                        class="form-control"
-                        placeholder="Ejemplo: Tortitas"
-                        value="<?= escapar($busqueda) ?>"
-                    >
+                    <label for="buscar" class="form-label">Buscar receta -></label>
+                    <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
 
                 </div>
 
