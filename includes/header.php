@@ -1,7 +1,7 @@
 
 <?php
 // Ruta base del proyecto para utilizarla desde cualquier página.
-$ruta_base = '/DAW/ProyectoFinal/Recetario-colaborativo';
+$ruta_base = '/Recetario-colaborativo';
 ?>
 
 <!DOCTYPE html>
@@ -14,7 +14,7 @@ $ruta_base = '/DAW/ProyectoFinal/Recetario-colaborativo';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Ruta centralizada para cargar correctamente los estilos desde cualquier página. -->
-    <link rel="stylesheet" href="<?= $ruta_base ?>/css/styles.css">
+    <link rel="stylesheet" href="<?= $ruta_base ?>.\css\styles.css">
 </head>
 <body>
 
@@ -46,7 +46,7 @@ $ruta_base = '/DAW/ProyectoFinal/Recetario-colaborativo';
                     <li class="nav-item">
                         <a class="nav-link" href="<?= $ruta_base ?>/pages/crear_receta.php">Crear receta</a>
                     </li>
-
+   
                     <!-- Se unifican las rutas del menú para garantizar la navegación desde cualquier página. -->
                 </ul>
             </div>
