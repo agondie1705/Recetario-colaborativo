@@ -1,12 +1,4 @@
-
 "use strict";
-
-// Configuración general de la aplicación.
-const configuracionApp = {
-    nombre: "Recetario colaborativo",
-    maximoCaracteresDescripcion: 500,
-    formatosImagen: ["image/jpeg", "image/png", "image/webp"]
-};
 
 // Obtener la ruta base del proyecto definida desde PHP.
 const rutaBase = window.RUTA_BASE || "";
@@ -20,12 +12,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Configurar las confirmaciones antes de realizar determinadas acciones.
     configurarConfirmaciones();
-
-    // Configurar la vista previa de las imágenes seleccionadas.
-    configurarVistaPreviaImagen();
-
-    // Configurar los contadores de caracteres de los campos de texto.
-    configurarContadores();
 
     // Configurar los sonidos de los botones y enlaces.
     configurarSonidos();
@@ -149,122 +135,6 @@ function configurarSonidos() {
             }
 
         });
-
-    });
-
-}
-
-
-
-
-
-
-// Función para mostrar una vista previa de las imágenes seleccionadas.
-function configurarVistaPreviaImagen() {
-
-    // Seleccionar los campos que contienen el atributo data-preview.
-    const camposImagen = document.querySelectorAll("[data-preview]");
-
-    // Recorrer todos los campos de selección de imágenes.
-    camposImagen.forEach(function (campo) {
-
-        // Detectar cuando el usuario selecciona un archivo.
-        campo.addEventListener("change", function () {
-
-            // Recuperar el primer archivo seleccionado.
-            const archivo = campo.files[0];
-
-            // Buscar el elemento HTML donde se mostrará la vista previa.
-            // El selector se obtiene del atributo data-preview.
-            const destino = document.querySelector(
-                campo.dataset.preview
-            );
-
-            // Si no se ha seleccionado ningún archivo o no existe el destino,
-            // finalizar la ejecución de esta función.
-            if (!archivo || !destino) {
-                return;
-            }
-
-            // Comprobar que el archivo seleccionado es una imagen.
-            if (!archivo.type.startsWith("image/")) {
-
-                // Mostrar un mensaje si el archivo no es una imagen.
-                destino.textContent = "El archivo seleccionado no es una imagen.";
-                return;
-
-            }
-
-            // Crear una dirección URL temporal a partir del archivo seleccionado.
-            // Esta dirección permite mostrar la imagen sin subirla al servidor.
-            const direccionImagen = URL.createObjectURL(archivo);
-
-            // Vaciar el contenido anterior del elemento de destino.
-            destino.innerHTML = "";
-
-            // Crear dinámicamente un elemento HTML de imagen.
-            const imagen = document.createElement("img");
-
-            // Asignar a la imagen la dirección temporal creada anteriormente.
-            imagen.src = direccionImagen;
-
-            // Añadir un texto alternativo para mejorar la accesibilidad.
-            imagen.alt = "Vista previa de la imagen seleccionada";
-
-            // Establecer un ancho máximo de 200 píxeles.
-            imagen.style.maxWidth = "200px";
-
-            // Mantener la proporción original de la imagen.
-            imagen.style.height = "auto";
-
-            // Insertar la imagen dentro del elemento de destino.
-            destino.appendChild(imagen);
-
-        });
-
-    });
-
-}
-
-
-// Función para contar los caracteres introducidos en determinados campos.
-function configurarContadores() {
-
-    // Seleccionar los campos que contienen el atributo data-contador.
-    const campos = document.querySelectorAll("[data-contador]");
-
-    // Recorrer todos los campos seleccionados.
-    campos.forEach(function (campo) {
-
-        // Buscar el elemento HTML donde se mostrará el contador.
-        // El selector se obtiene del atributo data-contador.
-        const destino = document.querySelector(
-            campo.dataset.contador
-        );
-
-        // Si no existe el elemento donde mostrar el contador,
-        // finalizar la ejecución para este campo.
-        if (!destino) {
-            return;
-        }
-
-        // Función encargada de actualizar el número de caracteres.
-        function actualizarContador() {
-
-            // Obtener la longitud del texto introducido en el campo.
-            const caracteres = campo.value.length;
-
-            // Mostrar el número de caracteres en el elemento de destino.
-            destino.textContent = caracteres + " caracteres";
-
-        }
-
-        // Actualizar el contador cada vez que el usuario modifica el contenido.
-        campo.addEventListener("input", actualizarContador);
-
-        // Mostrar el contador desde el principio,
-        // teniendo en cuenta el contenido inicial del campo.
-        actualizarContador();
 
     });
 
