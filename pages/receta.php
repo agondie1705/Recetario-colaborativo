@@ -5,6 +5,17 @@
     require_once __DIR__ . '/../includes/conexion.php';
     require_once __DIR__ . '/../includes/funciones.php';
 
+    // Ruta base del proyecto para utilizarla desde cualquier página.
+// Detectar automáticamente la ruta base del proyecto.
+    $ruta_proyecto = str_replace('\\', '/', realpath(dirname(__DIR__)));
+    $document_root = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']));
+
+    $ruta_base = substr($ruta_proyecto, strlen($document_root));
+    $ruta_base = '/' . trim($ruta_base, '/');
+
+    if ($ruta_base === '/') {
+        $ruta_base = '';
+    }
     try {
         //recoge el texto del buscador y la categoría seleccionada, si no hay nada en el buscador, se asigna una cadena vacía
         $busqueda = trim($_GET['buscar'] ?? '');
@@ -33,7 +44,12 @@
 
 <main class="container mt-5">
 <!-- ponemos una barra de busqueda en recetas y hacemos que sea responsive con bootstrap -->
-    <h1 class="text-center mb-4">Nuestras recetas</h1>
+    <div class="d-flex justify-content-center align-items-center gap-3 mb-4">
+        <h1 class="mb-0">Nuestras recetas</h1>
+
+        <img src="<?= $ruta_base ?>/img/gif/giftsarten.gif" alt="Sartén cocinando" class="sarten-animada">
+    </div>
+
         <form method="GET" action="receta.php" class="mb-4">
 
         <div class="row g-3">
@@ -41,7 +57,7 @@
             <div class="col-md-6">
 
                 <label for="buscar" class="form-label">Buscar receta </label>
-                <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
+                <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>"> <!-- escapamos el valor del buscador para evitar inyecciones de código -->
 
             </div>
 
@@ -53,6 +69,7 @@
 
                     <?php foreach ($categorias as $cat): ?>
 
+                        <!-- agregamos un select con las categorias y hacemos que se seleccione la categoria que se ha seleccionado en el buscador -->
                         <option
                             value="<?= (int) $cat['id_categoria'] ?>"
                             <?= (string) $categoria === (string) $cat['id_categoria'] ? 'selected' : '' ?>>

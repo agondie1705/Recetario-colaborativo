@@ -242,3 +242,10 @@ footer {
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
+
+.sarten-animada {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
