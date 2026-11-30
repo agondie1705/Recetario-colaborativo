@@ -44,56 +44,102 @@ try {
 
 <?php include './includes/header.php'; ?>
 
-<section class="hero container text-center">
+<section class="hero container">
 
-    <h1>Saboria</h1>
+    <div class="row align-items-center g-5">
 
-    <p class="lead">Descubre, crea y comparte recetas de cocina.</p>
-    <h2 class="text-center mb-4">Nuestras recetas</h2>
-            <form method="GET" action="./pages/receta.php" class="mb-4">
+        <!-- Columna izquierda: contenido -->
+        <div class="col-lg-6 hero-contenido">
 
-            <div class="row g-3">
+            <span class="hero-etiqueta">DESCUBRE NUEVAS RECETAS</span>
 
-                <div class="col-md-6">
+            <h1>Saboria</h1>
 
-                    <label for="buscar" class="form-label">Buscar receta -></label>
-                    <input type="text" name="buscar" id="buscar" class="form-control" placeholder="Ejemplo: Tortitas" value="<?= escapar($busqueda) ?>">
+            <p class="lead">
+                Descubre, crea y comparte recetas de cocina.
+                Encuentra inspiración para tus próximos platos.
+            </p>
+
+            <h2>¿Qué te apetece cocinar?</h2>
+
+            <form method="GET" action="./pages/receta.php" class="formulario-busqueda mb-4">
+
+                <div class="mb-3">
+
+                    <label for="buscar" class="form-label">Buscar receta</label>
+
+                    <input
+                        type="text"
+                        name="buscar"
+                        id="buscar"
+                        class="form-control"
+                        placeholder="Ejemplo: Tortitas"
+                        value="<?= escapar($busqueda) ?>"
+                    >
 
                 </div>
 
-                <div class="col-md-4">
+                <div class="mb-3">
 
                     <label for="categoria" class="form-label">Categoría</label>
+
                     <select name="categoria" id="categoria" class="form-select">
+
                         <option value="">Todas las categorías</option>
 
                         <?php foreach ($categorias as $cat): ?>
 
                             <option
                                 value="<?= (int) $cat['id_categoria'] ?>"
-                                <?= (string) $categoria === (string) $cat['id_categoria'] ? 'selected' : '' ?>>
+                                <?= (string) $categoria === (string) $cat['id_categoria'] ? 'selected' : '' ?>
+                            >
                                 <?= escapar($cat['nombre_categoria']) ?>
                             </option>
 
                         <?php endforeach; ?>
+
                     </select>
 
                 </div>
 
-                <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    Buscar recetas
+                </button>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        Buscar
-                    </button>
+            </form>
 
-                </div>
+            <div class="hero-botones">
+
+                <a href="./pages/receta.php" class="btn btn-primary">
+                    Ver recetas
+                </a>
+
+                <a href="./pages/crear_receta.php" class="btn btn-outline-primary">
+                    Crear receta +
+                </a>
 
             </div>
 
-        </form>
-    <a href="./pages/receta.php" class="btn btn-primary">Ver receta -></a>
+        </div>
 
-    <a href="./pages/crear_receta.php" class="btn btn-outline-primary">Crear receta +</a>
+        <!-- Columna derecha: vídeo -->
+        <div class="col-lg-6">
+
+            <div class="hero-video">
+
+                <video autoplay muted loop playsinline controls preload="metadata">
+
+                    <source src="./video/saboria.mp4" type="video/mp4">
+
+                    Tu navegador no admite la reproducción de vídeo.
+
+                </video>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
