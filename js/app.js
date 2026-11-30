@@ -137,9 +137,7 @@ function configurarContadores() {
 function configurarSonidos() {
 
     // Crear el objeto de audio con la ruta del sonido.
-    const sonidoClick = new Audio(
-        "/Recetario-colaborativo/audio/audio_pagina.mp3"
-    );
+    const sonidoClick = new Audio("./audio/audio_pagina.mp3");
 
     // Escuchar los clics realizados en cualquier parte del documento.
     document.addEventListener("click", function (evento) {
