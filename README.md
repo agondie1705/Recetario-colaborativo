@@ -47,7 +47,6 @@ Recetario-colaborativo/
 │
 ├── js/
 │   ├── app.js
-│   ├── validaciones.js
 │   └── cookies.js
 │
 ├── includes/
