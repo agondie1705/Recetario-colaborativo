@@ -32,7 +32,7 @@ El objetivo del proyecto es desarrollar una aplicación web dinámica que facili
 - Tema visual claro y oscuro.
 
 ## Estructura del proyecto
-
+```text
 Recetario-colaborativo/
 │
 ├── index.php
@@ -98,7 +98,7 @@ Recetario-colaborativo/
     ├── pruebas.md
     ├── requisitos.md
     └── revision_requisitos.md
-    
+```    
 ## Instalación
 
 Para instalar y ejecutar el proyecto en local, consulta [docs/instalacion.md](docs/instalacion.md).
