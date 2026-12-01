@@ -62,11 +62,11 @@ CREATE TABLE `ingredientes` (
 --
 
 INSERT INTO `ingredientes` (`id_ingredientes`, `nombre`) VALUES
-(1, 'pasta (espaguetis o macarrones).'),
-(2, 'tomate triturado.'),
-(3, 'dientes de ajo.'),
-(4, 'cebolla.'),
-(5, 'aceite de oliva.'),
+(1, 'Pasta (espaguetis o macarrones).'),
+(2, 'Tomate triturado.'),
+(3, 'Dientes de ajo.'),
+(4, 'Cebolla.'),
+(5, 'Aceite de oliva.'),
 (6, 'Sal y pimienta'),
 (7, 'Orégano o albahaca.'),
 (8, 'Queso rallado'),
