@@ -33,12 +33,18 @@ El objetivo del proyecto es desarrollar una aplicación web dinámica que facili
 
 ## Estructura del proyecto
 
-```text
 Recetario-colaborativo/
 │
 ├── index.php
 ├── config.php
 ├── README.md
+├── .gitignore
+│
+├── audio/
+│   └── audio_pagina.mp3
+│
+├── video/
+│   └── saboria.mp4
 │
 ├── css/
 │   ├── styles.css
@@ -50,31 +56,49 @@ Recetario-colaborativo/
 │   └── cookies.js
 │
 ├── includes/
-│   ├── header.php
-│   ├── footer.php
 │   ├── conexion.php
-│   └── funciones.php
+│   ├── footer.php
+│   ├── funciones.php
+│   └── header.php
 │
 ├── pages/
-│   ├── receta.php
-│   ├── detalle_receta.php
 │   ├── crear_receta.php
+│   ├── detalle_receta.php
 │   ├── editar_receta.php
-│   └── eliminar_receta.php
+│   ├── eliminar_receta.php
+│   └── receta.php
+│
+├── img/
+│   ├── gif/
+│   │   └── giftsarten.gif
+│   │
+│   └── logos/
+│       └── logo.svg
 │
 └── docs/
+    ├── img/
+    │   ├── diagrama_er.png
+    │   ├── Mapa_navegacion.png
+    │   ├── Wireframe_crear.png
+    │   ├── Wireframe_detalle.png
+    │   ├── Wireframe_editar.png
+    │   ├── Wireframe_inicio.png
+    │   └── Wireframe_listado.png
+    │
+    ├── sql/
+    │   └── schema.sql
+    │
+    ├── backlog.md
+    ├── decisiones-tecnicas.md
+    ├── diseno.md
+    ├── entrega.md
     ├── instalacion.md
-    ├── arquitectura.md
-    ├── modelo_datos.md
-    ├── guia_uso.md
-    ├── decisiones_tecnicas.md
+    ├── modelo-datos.md
     ├── multimedia.md
     ├── pruebas.md
-    ├── revision_requisitos.md
-    └── sql/
-        └── schema.sql
-```
-
+    ├── requisitos.md
+    └── revision_requisitos.md
+    
 ## Instalación
 
 Para instalar y ejecutar el proyecto en local, consulta [docs/instalacion.md](docs/instalacion.md).
