@@ -1,12 +1,12 @@
 DROP DATABASE IF EXISTS `schema`;
-CREATE DATABASE `schema` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE `schema` IF NOT EXISTS /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
 USE `schema`;
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-11-2026 a las 23:58:47
+-- Tiempo de generación: 01-12-2026 a las 01:10:20
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -81,7 +81,15 @@ INSERT INTO `ingredientes` (`id_ingredientes`, `nombre`) VALUES
 (17, 'Pan'),
 (18, 'Tomates maduros'),
 (19, 'Aceite de oliva virgen extra'),
-(20, 'Ajo');
+(20, 'Ajo'),
+(21, 'Nata para montar'),
+(22, 'Sirope de caramelo o chocolate'),
+(23, 'tomate triturado (o tomate maduros pelados y triturados).'),
+(24, 'Albahaca fresca'),
+(25, 'Pimienta negra'),
+(26, 'Queso parmesano o grana padano'),
+(27, 'Pan integral o de semilla'),
+(28, 'Orégano seco');
 
 -- --------------------------------------------------------
 
@@ -124,14 +132,6 @@ CREATE TABLE `receta-ingredientes` (
 --
 
 INSERT INTO `receta-ingredientes` (`id_receta`, `id_ingredientes`, `cantidad`) VALUES
-(2, 1, '200 g'),
-(2, 2, '400 g'),
-(2, 3, '2'),
-(2, 4, '1/2'),
-(2, 5, '2 cucharadas'),
-(2, 6, 'al gusto'),
-(2, 7, '(opcional)'),
-(2, 8, '(opcional)'),
 (1, 9, '200 g'),
 (1, 10, '250 ml'),
 (1, 11, '1 unidad'),
@@ -140,11 +140,22 @@ INSERT INTO `receta-ingredientes` (`id_receta`, `id_ingredientes`, `cantidad`) V
 (1, 14, '10 g'),
 (1, 15, '1 pizca'),
 (1, 16, '1 cucharadita'),
-(3, 17, '4 rebanadas'),
-(3, 18, '2 unidades'),
-(3, 19, '2 cucharadas'),
+(1, 21, '150–200 ml'),
+(1, 22, 'Al gusto'),
+(2, 1, '200 g'),
+(2, 23, '400 g'),
+(2, 3, '2 dientes'),
+(2, 24, '10-12 hojas'),
+(2, 19, '3 cucharadas'),
+(2, 15, 'Al gusto'),
+(2, 25, 'Al gusto'),
+(2, 12, '1 pizca (opcional)'),
+(2, 26, 'Al gusto'),
+(3, 27, '1 rebanada gruesa'),
+(3, 18, '1/2 unidades'),
+(3, 19, '1chorrito (opcional)'),
 (3, 15, '1 pizca'),
-(3, 20, '1 diente (opcional)');
+(3, 28, 'Al gusto');
 
 --
 -- Índices para tablas volcadas
@@ -190,7 +201,7 @@ ALTER TABLE `categoria`
 -- AUTO_INCREMENT de la tabla `ingredientes`
 --
 ALTER TABLE `ingredientes`
-  MODIFY `id_ingredientes` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_ingredientes` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT de la tabla `receta`
