@@ -161,3 +161,10 @@ body[data-tema="oscuro"] .hero-etiqueta {
 body[data-tema="oscuro"] .card .card-text {
     color: #F8FAFC !important;
 }
+
+/* CATEGORÍA EN EL DETALLE DE RECETA */
+
+/* Aumentar el contraste del texto de la categoría en modo oscuro. */
+body[data-tema="oscuro"] .informacion-receta .text-muted {
+    color: #CBD5E1 !important;
+}
