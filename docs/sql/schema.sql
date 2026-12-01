@@ -1,5 +1,5 @@
 DROP DATABASE IF EXISTS `schema`;
-CREATE DATABASE `schema` IF NOT EXISTS /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+CREATE DATABASE `schema` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `schema`;
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
