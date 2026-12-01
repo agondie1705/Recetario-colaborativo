@@ -73,22 +73,28 @@ if ($ruta_base === '/') {
 
             </a>
 
+            <!-- Contenedor de los botones situados a la derecha del header. -->
+            <div class="d-flex align-items-center ms-auto">
 
-            <!-- Botón que permite desplegar el menú de navegación
-                 cuando se visualiza la web en dispositivos pequeños. -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <!-- Botón que permite alternar entre el tema claro y el oscuro. -->
+                <button type="button" id="cambiar-tema" class="btn btn-primary me-2">
+                    ☾
+                </button>
 
-                <!-- Icono del botón desplegable de Bootstrap. -->
-                <span class="navbar-toggler-icon"></span>
+                <!-- Botón que permite desplegar el menú en dispositivos pequeños. -->
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir navegación">
 
-            </button>
+                    <!-- Icono del botón desplegable de Bootstrap. -->
+                    <span class="navbar-toggler-icon"></span>
 
+                </button>
 
-            <!-- Botón que permite alternar entre el tema claro y el oscuro. -->
-            <button type="button" id="cambiar-tema" class="btn btn-primary me-2">
-                ☾
-            </button>
-
+            </div>
 
             <!-- Contenedor del menú de navegación desplegable. -->
             <div class="collapse navbar-collapse" id="navbarNav">

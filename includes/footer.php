@@ -39,6 +39,9 @@ if ($ruta_base === '/') {
     window.RUTA_BASE = <?= json_encode($ruta_base) ?>;
 </script>
 
+<!-- Cargar JavaScript de Bootstrap para permitir el funcionamiento del menú desplegable. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <!-- Cargar el archivo JavaScript principal de la aplicación. -->
 <script src="<?= $ruta_base ?>/js/app.js" defer></script>
 

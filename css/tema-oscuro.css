@@ -145,3 +145,11 @@ body[data-tema="oscuro"] a:focus-visible {
     outline: 2px solid #E8C9A9;
     outline-offset: 3px;
 }
+
+/* ETIQUETA DE LA PÁGINA PRINCIPAL */
+
+/* Cambiar el color de la etiqueta para mejorar su contraste
+   cuando está activado el tema oscuro. */
+body[data-tema="oscuro"] .hero-etiqueta {
+    color: #334155;
+}
