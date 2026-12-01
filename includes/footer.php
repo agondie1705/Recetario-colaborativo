@@ -29,7 +29,7 @@ if ($ruta_base === '/') {
 
     <!-- Nombre del proyecto y referencia a su finalidad académica. -->
     <p>
-        Recetario Colaborativo · Proyecto académico DAW
+        Saboria · Comparte recetas, descubre sabores y cocina en comunidad.
     </p>
 
 </footer>
