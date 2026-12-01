@@ -49,7 +49,8 @@ body[data-tema="oscuro"] .btn-primary {
 
 /* Modificar los colores de los botones principales
    cuando el usuario pasa el cursor por encima. */
-body[data-tema="oscuro"] .btn-primary:hover {
+body[data-tema="oscuro"] .btn-primary:hover,
+body[data-tema="oscuro"] .btn-primary:focus {
     background-color: #E8C9A9;
     border-color: #E8C9A9;
     color: #1E293B;
@@ -67,8 +68,10 @@ body[data-tema="oscuro"] .btn-outline-primary {
 
 /* Añadir un fondo al botón secundario cuando el usuario
    pasa el cursor por encima y cambiar el color del texto. */
-body[data-tema="oscuro"] .btn-outline-primary:hover {
+body[data-tema="oscuro"] .btn-outline-primary:hover,
+body[data-tema="oscuro"] .btn-outline-primary:focus {
     background-color: #D6B89C;
+    border-color: #D6B89C;
     color: #1E293B;
 }
 
@@ -76,10 +79,9 @@ body[data-tema="oscuro"] .btn-outline-primary:hover {
 /* CAMPOS DE FORMULARIO */
 
 /* Aplicar un fondo oscuro, texto claro y bordes adaptados
-   a los campos de entrada, áreas de texto y selectores. */
-body[data-tema="oscuro"] input,
-body[data-tema="oscuro"] textarea,
-body[data-tema="oscuro"] select {
+   a los campos de Bootstrap. */
+body[data-tema="oscuro"] .form-control,
+body[data-tema="oscuro"] .form-select {
     background-color: #1E293B;
     color: #F8FAFC;
     border-color: #334155;
@@ -87,16 +89,17 @@ body[data-tema="oscuro"] select {
 
 /* Cambiar el color del texto de ayuda de los campos
    para facilitar su lectura sobre el fondo oscuro. */
-body[data-tema="oscuro"] input::placeholder,
+body[data-tema="oscuro"] .form-control::placeholder,
 body[data-tema="oscuro"] textarea::placeholder {
     color: #CBD5E1;
     opacity: 1;
 }
 
 /* Resaltar los campos de formulario cuando reciben el foco. */
-body[data-tema="oscuro"] input:focus,
-body[data-tema="oscuro"] textarea:focus,
-body[data-tema="oscuro"] select:focus {
+body[data-tema="oscuro"] .form-control:focus,
+body[data-tema="oscuro"] .form-select:focus {
+    background-color: #1E293B;
+    color: #F8FAFC;
     border-color: #D6B89C;
     outline-color: rgba(214, 184, 156, 0.3);
 }
@@ -124,6 +127,21 @@ body[data-tema="oscuro"] .dropdown-item:focus {
 }
 
 
+/* TARJETAS Y CATEGORÍAS */
+
+/* Mejorar la visibilidad del texto de las tarjetas
+   cuando está activado el tema oscuro. */
+body[data-tema="oscuro"] .card .card-text {
+    color: #F8FAFC !important;
+}
+
+/* Aumentar el contraste del texto de la categoría
+   en el apartado de información de la receta. */
+body[data-tema="oscuro"] .informacion-receta .text-muted {
+    color: #CBD5E1 !important;
+}
+
+
 /* TABLAS */
 
 /* Sobrescribir las variables de Bootstrap para adaptar
@@ -138,13 +156,13 @@ body[data-tema="oscuro"] .table {
 /* ACCESIBILIDAD */
 
 /* Mostrar un contorno visible al navegar con el teclado
-   y seleccionar botones o enlaces mediante el foco visible.
-   El desplazamiento evita que el contorno quede pegado al elemento. */
+   y seleccionar botones o enlaces mediante el foco visible. */
 body[data-tema="oscuro"] button:focus-visible,
 body[data-tema="oscuro"] a:focus-visible {
     outline: 2px solid #E8C9A9;
     outline-offset: 3px;
 }
+
 
 /* ETIQUETA DE LA PÁGINA PRINCIPAL */
 
@@ -152,19 +170,4 @@ body[data-tema="oscuro"] a:focus-visible {
    cuando está activado el tema oscuro. */
 body[data-tema="oscuro"] .hero-etiqueta {
     color: #334155;
-}
-
-/* CATEGORÍAS EN LAS TARJETAS DE RECETAS */
-
-/* Mejorar la visibilidad del texto de las categorías
-   cuando está activado el tema oscuro. */
-body[data-tema="oscuro"] .card .card-text {
-    color: #F8FAFC !important;
-}
-
-/* CATEGORÍA EN EL DETALLE DE RECETA */
-
-/* Aumentar el contraste del texto de la categoría en modo oscuro. */
-body[data-tema="oscuro"] .informacion-receta .text-muted {
-    color: #CBD5E1 !important;
 }
