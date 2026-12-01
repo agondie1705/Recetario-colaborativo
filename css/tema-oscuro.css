@@ -153,3 +153,11 @@ body[data-tema="oscuro"] a:focus-visible {
 body[data-tema="oscuro"] .hero-etiqueta {
     color: #334155;
 }
+
+/* CATEGORÍAS EN LAS TARJETAS DE RECETAS */
+
+/* Mejorar la visibilidad del texto de las categorías
+   cuando está activado el tema oscuro. */
+body[data-tema="oscuro"] .card .card-text {
+    color: #F8FAFC !important;
+}
