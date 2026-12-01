@@ -1,0 +1,42 @@
+
+/* Aplicar estos estilos cuando el ancho de la pantalla
+   sea de 768 píxeles o inferior, adaptando la web
+   a dispositivos móviles y pantallas pequeñas. */
+@media (max-width: 768px) {
+
+    /* Reducir el espacio interior de la sección principal
+       para aprovechar mejor el espacio disponible. */
+    .hero {
+        padding: 60px 20px;
+    }
+
+    /* Reducir el tamaño del título principal
+       para que se adapte correctamente a pantallas pequeñas. */
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Mostrar las recetas en una sola columna
+       en lugar de utilizar varias columnas. */
+    .contenedor-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 20px;
+    }
+
+    /* Reducir el espacio interior de los diferentes apartados
+       de la página de detalle de una receta. */
+    .imagen-receta,
+    .informacion-receta,
+    .ingredientes-receta,
+    .preparacion-receta {
+        padding: 15px;
+    }
+
+    /* Limitar la altura de las imágenes de las recetas
+       para evitar que ocupen demasiado espacio en móviles. */
+    .imagen-receta img {
+        max-height: 250px;
+    }
+
+}

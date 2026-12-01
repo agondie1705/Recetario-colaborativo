@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="70" viewBox="0 0 380 70">
+
+  <path d="M10 18
+           Q22 12 35 18
+           V48
+           Q22 42 10 48 Z"
+        fill="#D6B89C"/>
+
+  <path d="M35 18
+           Q48 12 60 18
+           V48
+           Q48 42 35 48 Z"
+        fill="#FFFFFF"/>
+
+  <line x1="35" y1="18"
+        x2="35" y2="48"
+        stroke="#1E293B"
+        stroke-width="2"/>
+
+  <text x="85" y="48"
+        fill="#FFFFFF"
+        font-size="34"
+        font-family="Poppins, Arial, sans-serif"
+        font-weight="700">
+    SABORIA
+  </text>
+
+</svg>

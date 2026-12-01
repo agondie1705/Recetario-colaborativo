@@ -1,0 +1,173 @@
+
+/* CONFIGURACIÓN GENERAL DEL TEMA OSCURO */
+
+/* Modificar las variables globales de colores, bordes y sombras
+   cuando el elemento body tenga el atributo data-tema="oscuro". */
+body[data-tema="oscuro"] {
+    --color-principal: #D6B89C;
+    --color-secundario: #E8C9A9;
+    --color-fondo: #0F172A;
+    --color-tarjeta: #273449;
+    --color-texto: #F8FAFC;
+    --color-texto-secundario: #CBD5E1;
+    --color-borde: #334155;
+    --sombra: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* BARRA DE NAVEGACIÓN */
+
+/* Establecer un fondo oscuro para la barra de navegación. */
+body[data-tema="oscuro"] .navbar {
+    background-color: #1E293B !important;
+}
+
+/* Cambiar el color del logotipo y de los enlaces del menú
+   para que se puedan leer correctamente sobre el fondo oscuro. */
+body[data-tema="oscuro"] .navbar-brand,
+body[data-tema="oscuro"] .nav-link {
+    color: #F8FAFC !important;
+}
+
+/* Cambiar el color de los enlaces cuando el usuario
+   pasa el cursor por encima o los selecciona. */
+body[data-tema="oscuro"] .nav-link:hover,
+body[data-tema="oscuro"] .nav-link:focus {
+    color: #E8C9A9 !important;
+}
+
+
+/* BOTONES PRINCIPALES */
+
+/* Cambiar el fondo, el borde y el color del texto
+   de los botones principales en el tema oscuro. */
+body[data-tema="oscuro"] .btn-primary {
+    background-color: #D6B89C;
+    border-color: #D6B89C;
+    color: #1E293B;
+}
+
+/* Modificar los colores de los botones principales
+   cuando el usuario pasa el cursor por encima. */
+body[data-tema="oscuro"] .btn-primary:hover,
+body[data-tema="oscuro"] .btn-primary:focus {
+    background-color: #E8C9A9;
+    border-color: #E8C9A9;
+    color: #1E293B;
+}
+
+
+/* BOTONES SECUNDARIOS */
+
+/* Establecer el color del texto y del borde
+   de los botones secundarios sin relleno. */
+body[data-tema="oscuro"] .btn-outline-primary {
+    color: #D6B89C;
+    border-color: #D6B89C;
+}
+
+/* Añadir un fondo al botón secundario cuando el usuario
+   pasa el cursor por encima y cambiar el color del texto. */
+body[data-tema="oscuro"] .btn-outline-primary:hover,
+body[data-tema="oscuro"] .btn-outline-primary:focus {
+    background-color: #D6B89C;
+    border-color: #D6B89C;
+    color: #1E293B;
+}
+
+
+/* CAMPOS DE FORMULARIO */
+
+/* Aplicar un fondo oscuro, texto claro y bordes adaptados
+   a los campos de Bootstrap. */
+body[data-tema="oscuro"] .form-control,
+body[data-tema="oscuro"] .form-select {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    border-color: #334155;
+}
+
+/* Cambiar el color del texto de ayuda de los campos
+   para facilitar su lectura sobre el fondo oscuro. */
+body[data-tema="oscuro"] .form-control::placeholder,
+body[data-tema="oscuro"] textarea::placeholder {
+    color: #CBD5E1;
+    opacity: 1;
+}
+
+/* Resaltar los campos de formulario cuando reciben el foco. */
+body[data-tema="oscuro"] .form-control:focus,
+body[data-tema="oscuro"] .form-select:focus {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    border-color: #D6B89C;
+    outline-color: rgba(214, 184, 156, 0.3);
+}
+
+
+/* MENÚS DESPLEGABLES */
+
+/* Establecer el fondo y el color del borde de los menús desplegables. */
+body[data-tema="oscuro"] .dropdown-menu {
+    background-color: #273449;
+    border-color: #334155;
+}
+
+/* Establecer el color del texto de las opciones del menú. */
+body[data-tema="oscuro"] .dropdown-item {
+    color: #F8FAFC;
+}
+
+/* Cambiar el fondo y el texto de las opciones
+   cuando el usuario pasa el cursor o las selecciona. */
+body[data-tema="oscuro"] .dropdown-item:hover,
+body[data-tema="oscuro"] .dropdown-item:focus {
+    background-color: #334155;
+    color: #E8C9A9;
+}
+
+
+/* TARJETAS Y CATEGORÍAS */
+
+/* Mejorar la visibilidad del texto de las tarjetas
+   cuando está activado el tema oscuro. */
+body[data-tema="oscuro"] .card .card-text {
+    color: #F8FAFC !important;
+}
+
+/* Aumentar el contraste del texto de la categoría
+   en el apartado de información de la receta. */
+body[data-tema="oscuro"] .informacion-receta .text-muted {
+    color: #CBD5E1 !important;
+}
+
+
+/* TABLAS */
+
+/* Sobrescribir las variables de Bootstrap para adaptar
+   los colores de las tablas al tema oscuro. */
+body[data-tema="oscuro"] .table {
+    --bs-table-color: #F8FAFC;
+    --bs-table-bg: #273449;
+    --bs-table-border-color: #334155;
+}
+
+
+/* ACCESIBILIDAD */
+
+/* Mostrar un contorno visible al navegar con el teclado
+   y seleccionar botones o enlaces mediante el foco visible. */
+body[data-tema="oscuro"] button:focus-visible,
+body[data-tema="oscuro"] a:focus-visible {
+    outline: 2px solid #E8C9A9;
+    outline-offset: 3px;
+}
+
+
+/* ETIQUETA DE LA PÁGINA PRINCIPAL */
+
+/* Cambiar el color de la etiqueta para mejorar su contraste
+   cuando está activado el tema oscuro. */
+body[data-tema="oscuro"] .hero-etiqueta {
+    color: #334155;
+}
